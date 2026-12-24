@@ -15,13 +15,13 @@ export const projects: Project[] = [
   {
     title: "Data Alchemist",
     description:
-      "Drop in spreadsheets of clients, workers and tasks. It finds the mistakes, fixes most of them in one click, and builds a schedule around your rules. Anything it cannot fit says why.",
+      "Turns a team and a job list into a weekly schedule. It fixes the mistakes in the lists, gives each job to someone with the right skills on a day they work, and says why anything did not fit.",
     detail:
-      "The scheduler is plain TypeScript, tested on random data against every limit. Gemini only turns sentences into rules and filters, so it never edits the data or touches the plan.",
+      "The scheduler is plain TypeScript, tested on random weeks against every limit. Gemini only turns sentences into rules and filters, so it never edits the lists or touches the plan.",
     credit: "Solo project",
     image: {
       src: "/screenshots/data-alchemist.webp",
-      alt: "Data Alchemist showing a schedule of workers by phase, with priorities and rules beside it",
+      alt: "Data Alchemist showing a week of home repair jobs by person and day, with priorities and rules beside it",
     },
     tags: ["Next.js", "TypeScript", "Zustand", "TanStack Table", "Gemini"],
     demo: "https://data-alchemist-woad-five.vercel.app/",
