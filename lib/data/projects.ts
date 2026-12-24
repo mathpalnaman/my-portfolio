@@ -29,10 +29,10 @@ export const projects: Project[] = [
   },
   {
     title: "CricFolio",
-    description: "A cricket tournament site with player registration, match listings and leaderboards.",
-    detail: "The React front end talks to a separate FastAPI backend.",
+    description: "A site for local cricket, in English and Hindi. Find a tournament by city, send your entry on WhatsApp, or host your own.",
+    detail: "The React front end talks to a separate FastAPI backend, and falls back to labelled samples when it is down.",
     credit: "Team of four",
-    image: { src: "/screenshots/cricfolio.webp", alt: "CricFolio home page with a gold trophy" },
+    image: { src: "/screenshots/cricfolio.webp", alt: "CricFolio home page: a batter in the nets under the words Where will you play next?" },
     tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "FastAPI"],
     demo: "https://cricket-gules.vercel.app/",
     code: "https://github.com/mathpalnaman/cricfolio",
