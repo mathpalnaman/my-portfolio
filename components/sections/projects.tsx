@@ -1,35 +1,73 @@
-"use client"
+import Image from "next/image"
+import { projects, type Project } from "@/lib/data/projects"
 
-import { useSearch } from "@/components/search-context"
-import { ProjectCard } from "@/components/project-card"
-import { projects } from "@/lib/data/projects"
+function Shot({ project, sizes, className }: { project: Project; sizes: string; className: string }) {
+  return (
+    <div className={`reveal group relative overflow-hidden rounded-md ring-1 ring-line ${className}`}>
+      <Image src={project.image.src} alt={project.image.alt} fill sizes={sizes} className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+    </div>
+  )
+}
+
+function Links({ project }: { project: Project }) {
+  return (
+    <p className="mt-5 flex gap-6 font-semibold">
+      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="link py-2">
+        Open {project.title}
+      </a>
+      <a
+        href={project.code}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} source code`}
+        className="link py-2"
+      >
+        Code
+      </a>
+    </p>
+  )
+}
+
+function Facts({ project }: { project: Project }) {
+  return (
+    <p className="text-base text-soft">
+      {project.credit}. {project.tags.join(", ")}.
+    </p>
+  )
+}
 
 export function Projects() {
-  const { query: searchQuery } = useSearch()
-  const query = searchQuery.trim().toLowerCase()
-  const filtered = projects.filter(
-    (p) =>
-      p.title.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query) ||
-      p.tags.some((tag) => tag.toLowerCase().includes(query)),
-  )
+  const [lead, ...rest] = projects
 
   return (
-    <section id="projects" className="py-12 border-b border-border/50 scroll-mt-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xl font-bold mb-8">{query ? `Search results for "${searchQuery}"` : "Projects"}</h2>
+    <section id="projects" className="pb-20 lg:pb-28">
+      <div className="wrap">
+        <h2 className="h-section">Projects</h2>
 
-        {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-            {filtered.map((project) => (
-              <ProjectCard key={project.title} {...project} />
-            ))}
+        <article className="mt-10 grid gap-x-12 gap-y-6 lg:mt-14 lg:grid-cols-[7fr_5fr]">
+          <Shot project={lead} sizes="(min-width: 1024px) 55vw, 95vw" className="aspect-[16/10]" />
+          <div className="reveal max-w-[38rem] lg:self-end">
+            <h3 className="font-display text-5xl leading-tight lg:text-6xl">{lead.title}</h3>
+            <Facts project={lead} />
+            <p className="mt-4">{lead.description}</p>
+            <p className="mt-3">{lead.detail}</p>
+            <Links project={lead} />
           </div>
-        ) : (
-          <p className="text-center py-12 text-muted-foreground">
-            No projects match &quot;{searchQuery}&quot;. Try &quot;React&quot; or &quot;TypeScript&quot;.
-          </p>
-        )}
+        </article>
+
+        <div className="mt-16 grid gap-x-12 gap-y-16 md:grid-cols-2 lg:mt-24">
+          {rest.map((project) => (
+            <article key={project.title}>
+              <Shot project={project} sizes="(min-width: 768px) 48vw, 95vw" className="aspect-[1600/839]" />
+              <h3 className="mt-6 font-display text-4xl leading-tight">{project.title}</h3>
+              <Facts project={project} />
+              <p className="mt-4 max-w-[38rem]">
+                {project.description} {project.detail}
+              </p>
+              <Links project={project} />
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

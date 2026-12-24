@@ -2,66 +2,36 @@ import type { Config } from "tailwindcss"
 
 const config: Config = {
   darkMode: ["class"],
-  content: [
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-  ],
-  prefix: "",
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+        page: "var(--page)",
+        ink: "var(--ink)",
+        soft: "var(--soft)",
+        line: "var(--line)",
+        sign: { DEFAULT: "var(--sign)", ink: "var(--sign-ink)" },
+        stage: {
+          DEFAULT: "var(--stage)",
+          ink: "var(--stage-ink)",
+          text: "var(--stage-text)",
+          soft: "var(--stage-soft)",
+          line: "var(--stage-line)",
+          hover: "var(--stage-hover)",
         },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+        board: {
+          DEFAULT: "var(--board)",
+          ink: "var(--board-ink)",
+          soft: "var(--board-soft)",
+          line: "var(--board-line)",
         },
       },
       fontFamily: {
-        sans: ["var(--font-roboto)", "system-ui", "sans-serif"],
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-latin)", "var(--font-devanagari)", "system-ui", "sans-serif"],
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
 }
 
 export default config

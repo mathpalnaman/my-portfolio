@@ -1,16 +1,20 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Roboto } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Anek_Devanagari, Anek_Latin, Rozha_One } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from "next-themes"
 import { SITE } from "@/lib/site"
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-roboto",
-  display: "swap",
-})
+const latin = Anek_Latin({ subsets: ["latin"], variable: "--font-latin" })
+const devanagari = Anek_Devanagari({ subsets: ["devanagari"], weight: "600", variable: "--font-devanagari", preload: false })
+const display = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--font-display" })
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffb421" },
+    { media: "(prefers-color-scheme: dark)", color: "#21040b" },
+  ],
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -49,10 +53,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={roboto.variable}>
+      <body className={`${latin.variable} ${devanagari.variable} ${display.variable}`}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
         <ThemeProvider
           attribute="class"

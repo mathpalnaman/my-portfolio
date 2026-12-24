@@ -3,96 +3,219 @@
 @tailwind utilities;
 
 /*
-  Design tokens — single source of truth.
-  Colors are HSL triplets consumed by tailwind.config.ts as hsl(var(--token)).
-  Palette follows Google Play: green primary (#01875f), neutral surfaces.
+  Palette: Indian film posters and matchbox labels. Marigold ground, oxblood ink.
+  stage (header, hero, contact) is marigold by day; at night the lights go down and only the lettering glows.
+  sign and board keep their colours in both themes, everything else flips.
 */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
+    --page: #ffffff;
+    --ink: #2e0610;
+    --soft: #71505a;
+    --line: #e8d9dc;
 
-    /* Play green. White text on it = ~4.9:1 (AA). */
-    --primary: 163 99% 27%;
-    --primary-foreground: 0 0% 100%;
+    --sign: #ffb421;
+    --sign-ink: #3a0714;
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 40%;
+    --stage: var(--sign);
+    --stage-ink: var(--sign-ink);
+    --stage-text: var(--sign-ink);
+    --stage-soft: #6a2417;
+    --stage-line: transparent;
+    --stage-hover: #5c1626;
 
-    /* Deep slate: icon gradient end, dark surfaces */
-    --accent: 215 25% 27%;
-    --accent-foreground: 0 0% 98%;
+    --board: #3a0714;
+    --board-ink: #fff6ec;
+    --board-soft: #dcb5ae;
+    --board-line: #6f2c3b;
 
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 163 99% 27%;
-
-    --radius: 0.75rem;
+    --flag: #d92b1c;
+    --focus: var(--ink);
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    /* Cards sit one step above the page so they read as raised */
-    --card: 240 6% 8%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 8%;
-    --popover-foreground: 0 0% 98%;
+    --page: #21040b;
+    --ink: #fff6ec;
+    --soft: #d3b3b2;
+    --line: #55222e;
 
-    /* Lighter green on dark; dark text on it = ~8:1 */
-    --primary: 158 64% 52%;
-    --primary-foreground: 240 10% 4%;
-
-    --secondary: 240 4% 14%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 14%;
-    --muted-foreground: 240 5% 65%;
-
-    --accent: 215 25% 27%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 63% 40%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 4% 18%;
-    --input: 240 4% 18%;
-    --ring: 158 64% 52%;
+    --stage: var(--page);
+    --stage-ink: var(--sign);
+    --stage-text: var(--ink);
+    --stage-soft: var(--soft);
+    --stage-line: var(--line);
+    --stage-hover: #ffca66;
   }
-}
+  .dark #contact {
+    --stage: var(--board);
+  }
+  .bg-stage {
+    --focus: var(--stage-ink);
+  }
+  section.bg-board {
+    --focus: var(--sign);
+  }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-  }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  body {
+    @apply bg-page font-sans text-lg text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--sign);
+    color: var(--sign-ink);
+  }
+  .bg-stage ::selection {
+    background: var(--stage-ink);
+    color: var(--stage);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@layer utilities {
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[96rem] px-5 sm:px-8 lg:px-12;
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .h-section {
+    @apply font-display text-5xl leading-[1.02] tracking-[-0.01em] sm:text-7xl lg:text-8xl;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-lg font-semibold transition duration-200 active:scale-[0.97];
+  }
+  .link {
+    @apply underline decoration-sign decoration-[3px] underline-offset-[5px] transition-[text-decoration-thickness] duration-200 hover:decoration-[6px];
+  }
+  .bg-stage .link {
+    @apply decoration-stage-ink;
+  }
+
+  /* The name is sized to fill its container at full width (see --fit). */
+  .signboard {
+    container-type: inline-size;
+  }
+  .signboard-name {
+    font-size: calc(var(--fit) * 1cqw);
+  }
+
+  /* Written as Hindi is: the top line is drawn first, then the letters hang from it. */
+  .hang {
+    animation: hang 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* The rest of the hero follows the name in, one after the other (see --wait). */
+  .enter {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--wait, 0s) both;
+  }
+
+  /* A flagged word is marked with a stroke, left to right. */
+  .strike {
+    background: linear-gradient(var(--flag), var(--flag)) no-repeat 0 0 / 100% 100%;
+    animation: strike 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* The route line draws down the page as it is read. Without support it is simply there. */
+@supports (animation-timeline: view()) {
+  .route {
+    transform-origin: top;
+    animation: draw linear both;
+    animation-timeline: view(block auto 30%);
+    animation-range: entry-crossing 0% entry-crossing 100%;
+  }
+
+  /* Content settles into place as it scrolls in, and is done before it is worth reading. */
+  .reveal,
+  .h-section,
+  .stop {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry min(100%, 14rem);
+  }
+  .h-section {
+    animation-name: unroll;
+  }
+  .stop {
+    animation-name: pop;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(1.75rem);
+  }
+  to {
+    clip-path: inset(-10% 0 -15% 0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes strike {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes hang {
+  from {
+    clip-path: inset(0 100% 70% 0);
+  }
+  45% {
+    clip-path: inset(0 0 70% 0);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+
+/* Changing the theme sweeps out from the button (see theme-toggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Paper does not scroll, so everything must already be in place. */
+@media print, (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

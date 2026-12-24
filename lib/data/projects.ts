@@ -1,67 +1,50 @@
-export interface ProjectLink {
-  label: string
-  href: string
-  kind: "primary" | "secondary"
-}
-
 export interface Project {
   title: string
-  category: string
   description: string
-  image?: string
+  detail: string
+  /** Who built it. Checked against GitHub contributors. */
+  credit: string
+  image: { src: string; alt: string }
   tags: string[]
-  links: ProjectLink[]
-  featured?: boolean
+  demo: string
+  code: string
 }
 
-// Only verified facts (see CLAUDE.md). No ratings, sizes or download counts.
+// Only verified facts. hinglish-profanity has its own section.
 export const projects: Project[] = [
   {
-    title: "hinglish-profanity",
-    category: "Library",
-    description:
-      "Profanity detection for English, Hindi (Devanagari) and romanized Hinglish. Returns evidence (matches, severity, confidence), not a boolean. Zero runtime dependencies, with matching TypeScript and Java implementations.",
-    tags: ["TypeScript", "Java 17", "npm", "Maven Central"],
-    featured: true,
-    links: [
-      { label: "npm", href: "https://www.npmjs.com/package/hinglish-profanity", kind: "primary" },
-      { label: "Code", href: "https://github.com/mathpalnaman/hinglish-profanity", kind: "secondary" },
-    ],
-  },
-  {
     title: "Data Alchemist",
-    category: "Productivity",
     description:
-      "Upload CSV or XLSX files, validate them against rules, and describe new rules in plain English. Gemini turns natural language into validation rules.",
-    image: "/data-alchemist-icon.png",
+      "Drop in spreadsheets of clients, workers and tasks. It finds the mistakes, fixes most of them in one click, and builds a schedule around your rules. Anything it cannot fit says why.",
+    detail:
+      "The scheduler is plain TypeScript, tested on random data against every limit. Gemini only turns sentences into rules and filters, so it never edits the data or touches the plan.",
+    credit: "Solo project",
+    image: {
+      src: "/screenshots/data-alchemist.webp",
+      alt: "Data Alchemist showing a schedule of workers by phase, with priorities and rules beside it",
+    },
     tags: ["Next.js", "TypeScript", "Zustand", "TanStack Table", "Gemini"],
-    links: [
-      { label: "Live demo", href: "https://data-alchemist-woad-five.vercel.app/", kind: "primary" },
-      { label: "Code", href: "https://github.com/mathpalnaman/data-alchemist", kind: "secondary" },
-    ],
-  },
-  {
-    title: "Vichaar",
-    category: "Business",
-    description:
-      "AI-assisted idea validation: checks an idea against existing patents and startups and returns market insights and suggestions.",
-    image: "/vichaar-icon.png",
-    tags: ["React", "FastAPI", "Clerk", "Tailwind"],
-    links: [
-      { label: "Live demo", href: "https://vichaar-rho.vercel.app/", kind: "primary" },
-      { label: "Code", href: "https://github.com/mathpalnaman/Vichaar", kind: "secondary" },
-    ],
+    demo: "https://data-alchemist-woad-five.vercel.app/",
+    code: "https://github.com/mathpalnaman/data-alchemist",
   },
   {
     title: "CricFolio",
-    category: "Sports",
-    description:
-      "Cricket tournament website with player registration, trending matches, leaderboards and a FastAPI backend.",
-    image: "/cricfolio-icon.png",
-    tags: ["React", "Vite", "Tailwind", "Framer Motion", "FastAPI"],
-    links: [
-      { label: "Live demo", href: "https://cricket-gules.vercel.app/", kind: "primary" },
-      { label: "Code", href: "https://github.com/mathpalnaman/cricfolio", kind: "secondary" },
-    ],
+    description: "A cricket tournament site with player registration, match listings and leaderboards.",
+    detail: "The React front end talks to a separate FastAPI backend.",
+    credit: "Team of four",
+    image: { src: "/screenshots/cricfolio.webp", alt: "CricFolio home page with a gold trophy" },
+    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "FastAPI"],
+    demo: "https://cricket-gules.vercel.app/",
+    code: "https://github.com/mathpalnaman/cricfolio",
+  },
+  {
+    title: "Vichaar",
+    description: "Checks a startup idea against existing patents and companies, then suggests how to sharpen it.",
+    detail: "React with Clerk sign-in, on a FastAPI service.",
+    credit: "Contributor to a team project",
+    image: { src: "/screenshots/vichaar.webp", alt: "Vichaar home page: Validate your ideas with AI-powered analysis" },
+    tags: ["React", "FastAPI", "Clerk", "Tailwind CSS"],
+    demo: "https://vichaar-rho.vercel.app/",
+    code: "https://github.com/mathpalnaman/Vichaar",
   },
 ]

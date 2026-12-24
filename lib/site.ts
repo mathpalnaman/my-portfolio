@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Naman Mathpal",
+  nameHindi: "नमन मठपाल",
   role: "Full-Stack Developer",
   url: "https://naman-mathpal.vercel.app",
   email: "naman.work.mathpal@gmail.com",
@@ -9,5 +10,4 @@ export const SITE = {
   github: "https://github.com/mathpalnaman",
   linkedin: "https://www.linkedin.com/in/naman-mathpal-483297241/",
   resume: "/naman-mathpal-resume.pdf",
-  lastUpdated: "Nov 2026",
 } as const
